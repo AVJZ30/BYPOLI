@@ -54,6 +54,6 @@ if(act==='delete-category'&&confirm('¿Eliminar la categoría? Debe estar vacía
 });
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const button=e.currentTarget.querySelector('button');button.disabled=true;$('loginError').textContent='';try{await login($('email').value.trim(),$('password').value);$('password').value='';await showWorkspace();}catch(e){$('loginError').textContent=authMessage(e);}finally{button.disabled=false;}});
 $('logout').addEventListener('click',async()=>{try{await logout();$('workspace').hidden=true;$('logout').hidden=true;$('login').hidden=false;}catch(e){error(e);}});
-async function showWorkspace(){await refresh();resetEditor();$('login').hidden=true;$('workspace').hidden=false;$('logout').hidden=demo;$('adminNotice').hidden=!demo;$('connection').textContent=demo?'● Demostración local':'● Supabase conectado';chooseTab('overview');}
+async function showWorkspace(){await refresh();resetEditor();$('login').hidden=true;$('workspace').hidden=false;$('logout').hidden=demo;$('adminNotice').hidden=!demo;$('connection').hidden=!demo;$('connection').textContent=demo?'● Demostración local':'';chooseTab('overview');}
 (async()=>{try{if(await authorized())await showWorkspace();else $('login').hidden=false;}catch(e){$('login').hidden=false;$('loginError').textContent=authMessage(e);}})();
 window.addEventListener('storage',()=>{if(demo&&!busy&&!$('workspace').hidden)refresh().catch(error);});
