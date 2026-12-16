@@ -116,3 +116,20 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,t
  .boutique .product-dialog .detail-body{padding-bottom:20px}
  .boutique .product-dialog .detail-actions{position:sticky;bottom:0;background:#fffaf3;padding:12px 0 4px;border-top:1px solid #e7d9d1;z-index:3}
 }
+
+/* Reveal the storefront after its initial catalogue/featured media are ready. */
+.initial-loader{display:none}
+html.bp-preloading,html.bp-preloading body{overflow:hidden}
+html.bp-preloading .initial-loader{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:#fbf7ef;color:#64232f}
+html.bp-preloading .shop> :not(.initial-loader){visibility:hidden}
+.initial-loader img{width:96px;height:96px;object-fit:contain}
+.initial-spinner{height:24px;width:24px;border:2px solid #e8d7cc;border-top-color:#64232f;border-radius:50%;animation:bp-loading .8s linear infinite}
+@keyframes bp-loading{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.initial-spinner{animation:none;border-color:#64232f}}
+@media(max-width:740px){
+ .boutique .mobile-cart{left:auto;right:16px;bottom:max(16px,env(safe-area-inset-bottom));height:54px;width:54px;min-width:54px;min-height:54px;padding:0;border-radius:50%;justify-content:center;align-items:center;gap:0}
+ .boutique .mobile-cart .bag-icon{width:21px;height:23px;border-width:1.8px;color:#fffaf3}
+ .boutique .mobile-cart .bag-icon:before{width:9px;height:9px;left:4px;top:-7px;border-width:1.8px}
+ .boutique .mobile-cart b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;width:auto;padding:0 4px;background:#fffaf3;color:#64232f;font-size:10px;border:1px solid #64232f}
+ .boutique .toast{bottom:78px}
+}

@@ -5,10 +5,11 @@
 <meta name="theme-color" content="#fbf7ef"><meta name="description" content="BY POLI · Moda con amor. Descubre la colección, elige tus favoritos y prepara tu pedido.">
 <title>BY POLI — Moda con amor</title>
 <link rel="icon" href="favicon/favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png?v=3"><link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png?v=3"><link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png?v=3"><link rel="manifest" href="favicon/site.webmanifest?v=3">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="boutique.css?v=2"><link rel="stylesheet" href="brand.css?v=7">
-<script type="module" src="shop.js?v=7"></script>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="boutique.css?v=2"><link rel="stylesheet" href="brand.css?v=9">
+<script>document.documentElement.classList.add("bp-preloading");setTimeout(()=>document.documentElement.classList.remove("bp-preloading"),15000);</script><script type="module" src="shop.js?v=9"></script>
 </head>
 <body class="shop boutique">
+<div id="initialLoader" class="initial-loader" role="status" aria-live="polite"><img src="favicon/android-chrome-192x192.png" width="96" height="96" alt="BY POLI" fetchpriority="high"><span class="initial-spinner" aria-hidden="true"></span><span class="sr-only">Cargando la colección</span></div>
 <a class="skip" href="#coleccion">Ir al catálogo</a>
 <header class="store-header">
   <nav class="store-links" aria-label="Navegación principal"><a href="#coleccion">Colección</a><a href="#vendidos">Agotados</a></nav>
@@ -59,6 +60,6 @@
 <dialog id="productDialog" class="product-dialog"><button type="button" class="close dialog-close" data-close="productDialog" aria-label="Cerrar ficha">×</button><div id="productDetail"></div></dialog>
 <dialog id="imageDialog" class="image-dialog"><button class="close dialog-close" data-close="imageDialog" aria-label="Cerrar imagen">×</button><img id="zoomImage" alt="Imagen ampliada"></dialog>
 <dialog id="cartDialog" class="drawer"><div class="drawer-top"><div><p class="overline">BY POLI</p><h2>Mi bolsa</h2></div><button class="close" data-close="cartDialog" aria-label="Cerrar bolsa">×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-summary"><div class="total"><span>Total estimado</span><strong id="cartTotal">$0.00</strong></div><p id="checkoutNote">Consulta disponibilidad antes de confirmar. Tu bolsa no reserva las prendas.</p><button class="button dark wide" id="checkout">Preparar pedido</button></div></dialog>
-<button id="mobileCart" class="mobile-cart button dark" type="button" aria-label="Abrir mi bolsa">Mi bolsa <b id="mobileCount">0</b></button>
+<button id="mobileCart" class="mobile-cart button dark" type="button" aria-label="Abrir mi bolsa"><span class="bag-icon" aria-hidden="true"></span><b id="mobileCount" hidden>0</b></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body></html>
