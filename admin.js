@@ -1,4 +1,4 @@
-import {demo,getData,authorized,login,logout,saveProduct,deleteProduct,setVisible,saveCategory,deleteCategory,recordSale,deleteSale,uploadImage} from './db.js';
+import {authMessage,demo,getData,authorized,login,logout,saveProduct,deleteProduct,setVisible,saveCategory,deleteCategory,recordSale,deleteSale,uploadImage} from './db.js?v=5';
 import {$,esc,money,stock,photo,safeImage,hex,toast,formatDate} from './ui.js';
 let data={products:[],categories:[],sales:[]},tab='overview',image='',variants=[],busy=false,previewToken=0;
 const find=id=>data.products.find(p=>p.id===id),catName=id=>data.categories.find(c=>c.id===id)?.name||'Sin categoría';
@@ -52,8 +52,8 @@ if(act==='delete-sale'&&confirm('¿Eliminar este registro? No se devolverán las
 if(act==='rename-category'){const c=data.categories.find(c=>c.id===id),name=prompt('Nuevo nombre',c?.name||'');if(name?.trim())await action(()=>saveCategory(name,id),'Categoría actualizada.');}
 if(act==='delete-category'&&confirm('¿Eliminar la categoría? Debe estar vacía.'))await action(()=>deleteCategory(id),'Categoría eliminada.');
 });
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const button=e.currentTarget.querySelector('button');button.disabled=true;$('loginError').textContent='';try{await login($('email').value.trim(),$('password').value);$('password').value='';await showWorkspace();}catch(e){$('loginError').textContent=e.message;}finally{button.disabled=false;}});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const button=e.currentTarget.querySelector('button');button.disabled=true;$('loginError').textContent='';try{await login($('email').value.trim(),$('password').value);$('password').value='';await showWorkspace();}catch(e){$('loginError').textContent=authMessage(e);}finally{button.disabled=false;}});
 $('logout').addEventListener('click',async()=>{try{await logout();$('workspace').hidden=true;$('logout').hidden=true;$('login').hidden=false;}catch(e){error(e);}});
-async function showWorkspace(){$('login').hidden=true;$('workspace').hidden=false;$('logout').hidden=demo;$('adminNotice').hidden=!demo;$('connection').textContent=demo?'● Demostración local':'● Supabase conectado';resetEditor();await refresh();chooseTab('overview');}
-(async()=>{try{if(await authorized())await showWorkspace();else $('login').hidden=false;}catch(e){$('login').hidden=false;$('loginError').textContent='No se pudo conectar: '+e.message;}})();
+async function showWorkspace(){await refresh();resetEditor();$('login').hidden=true;$('workspace').hidden=false;$('logout').hidden=demo;$('adminNotice').hidden=!demo;$('connection').textContent=demo?'● Demostración local':'● Supabase conectado';chooseTab('overview');}
+(async()=>{try{if(await authorized())await showWorkspace();else $('login').hidden=false;}catch(e){$('login').hidden=false;$('loginError').textContent=authMessage(e);}})();
 window.addEventListener('storage',()=>{if(demo&&!busy&&!$('workspace').hidden)refresh().catch(error);});

@@ -17,9 +17,9 @@ async function client(){
   if(!clientPromise)clientPromise=(async()=>{
     if(CONFIG.supabasePublishableKey.startsWith('sb_secret_'))throw new Error('No use una clave secreta en el navegador.');
     if(CONFIG.supabasePublishableKey.split('.').length===3) {try{const payload=JSON.parse(atob(CONFIG.supabasePublishableKey.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));if(payload.role!=='anon')throw new Error('Clave no pública');}catch{throw new Error('Utiliza una clave publishable o anon, nunca service_role.');}}
-    const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/+esm');
-    return createClient(CONFIG.supabaseUrl,CONFIG.supabasePublishableKey);
-  })();
+    const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/+esm');
+    return createClient(CONFIG.supabaseUrl,CONFIG.supabasePublishableKey,{auth:{detectSessionInUrl:false,storageKey:'bypoli-auth-v2'}});
+  })().catch(error=>{clientPromise=undefined;throw error;});
   return clientPromise;
 }
 function unwrap(result){if(result.error)throw new Error(result.error.message);return result.data;}
@@ -31,8 +31,34 @@ export async function getData(admin=false){
   const [p,cats,sales]=await Promise.all([admin?products:products.eq('visible',true),c.from('bp_categories').select('*').order('name'),admin?c.from('bp_sales').select('*').order('created_at',{ascending:false}):Promise.resolve({data:[]})]);
   return {products:unwrap(p),categories:unwrap(cats),sales:unwrap(sales)};
 }
-export async function authorized(){if(demo)return true; const c=await client();const {data:{user},error}=await c.auth.getUser();if(error||!user)return false;const x=await c.from('bp_admins').select('user_id').eq('user_id',user.id).maybeSingle();return !!unwrap(x);}
-export async function login(email,password){const c=await client();unwrap(await c.auth.signInWithPassword({email,password}));if(!await authorized()){await c.auth.signOut();throw new Error('Esta cuenta no tiene permiso de administración.');}}
+export function authMessage(error){
+  const message=String(error?.message||error||'');const code=error?.code;
+  if(code==='invalid_credentials'||/invalid login credentials/i.test(message))return 'Correo o contraseña incorrectos. Verifica la cuenta en Supabase.';
+  if(code==='email_not_confirmed'||/email not confirmed/i.test(message))return 'El correo aún no está confirmado en Supabase.';
+  if(error?.name==='AbortError'||/signal is aborted|lock.*(timeout|acquir)|aborterror/i.test(message))return 'La conexión de inicio de sesión se interrumpió. Vuelve a intentar.';
+  if(/failed to fetch|network error|load failed/i.test(message))return 'No se pudo conectar con Supabase. Verifica tu conexión e intenta nuevamente.';
+  return message||'No se pudo iniciar sesión.';
+}
+async function hasAdmin(c,userId){
+  if(!userId)return false;
+  const result=await c.from('bp_admins').select('user_id').eq('user_id',userId).maybeSingle();
+  if(result.error)throw new Error('No se pudo verificar el permiso de administrador: '+result.error.message);
+  return !!result.data;
+}
+export async function authorized(){
+  if(demo)return true;
+  const c=await client();const {data,error}=await c.auth.getUser();
+  if(error){if(error.name==='AuthSessionMissingError'||error.code==='session_not_found')return false;throw error;}
+  return hasAdmin(c,data?.user?.id);
+}
+export async function login(email,password){
+  const c=await client();const {data,error}=await c.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  if(!await hasAdmin(c,data?.user?.id)){
+    await c.auth.signOut({scope:'local'});
+    throw new Error('Esta cuenta no tiene permiso de administración. Autorízala en bp_admins.');
+  }
+}
 export async function logout(){if(!demo)unwrap(await (await client()).auth.signOut());}
 export function validateProduct(p){
   if(!p.name?.trim()||!p.category_id||!Number.isFinite(Number(p.price))||Number(p.price)<=0||Number(p.price)>100000)throw new Error('Completa nombre, categoría y precio válido.');

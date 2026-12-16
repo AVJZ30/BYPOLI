@@ -1,5 +1,5 @@
 import {CONFIG} from './config.js';
-import {demo,getData} from './db.js';
+import {demo,getData} from './db.js?v=5';
 import {$,esc,money,stock,photo,safeImage,hex,readStore,writeStore,toast,setupDialogs,showDialog} from './ui.js';
 let data={products:[],categories:[]}, category='',favoritesOnly=false,soldLimit=8,detailId='',detailVariant='';
 let heroId='',heroUrl='';const failedHeroUrls=new Set();
