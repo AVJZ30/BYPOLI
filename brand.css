@@ -104,3 +104,15 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,t
 @media(prefers-reduced-motion:reduce){.boutique .campaign-photo img,.boutique .campaign-product,.boutique .inline-choice summary:after{animation:none!important;transition:none!important}}
 
 @media(max-width:480px){.boutique .campaign.has-product .campaign-photo{order:0}.boutique .campaign.has-product .campaign-product{order:1}.boutique .campaign.has-product .campaign-content{order:2}}
+
+/* Keep catalog cards steady when filters, bookmarks and inventory change. */
+.boutique .product-card{animation:none!important}
+.boutique .card-action{justify-content:center;text-align:center;min-height:42px}
+@media(max-width:740px){
+ .boutique #cartOpen{display:none}
+ .boutique .mobile-cart{display:flex!important;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;justify-content:space-between;z-index:14;min-height:49px;box-shadow:0 7px 24px #64232f37}
+ .boutique .store-footer{padding-bottom:90px}
+ .boutique .toast{bottom:76px}
+ .boutique .product-dialog .detail-body{padding-bottom:20px}
+ .boutique .product-dialog .detail-actions{position:sticky;bottom:0;background:#fffaf3;padding:12px 0 4px;border-top:1px solid #e7d9d1;z-index:3}
+}
