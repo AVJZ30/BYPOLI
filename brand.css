@@ -38,3 +38,69 @@
  .boutique .store-header .bag-action{padding-left:6px}
  .admin .admin-top .brand-text{display:none}
 }
+
+/* Tap styling: keep keyboard focus accessible, replace blue touch highlights. */
+html,body,button,a,input,select,textarea,summary,label{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:focus-visible){outline:none;box-shadow:none}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #a65d64;outline-offset:3px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#a65d64;box-shadow:none}
+/* Saved products use a bookmark rather than a heart. */
+.boutique .bookmark-icon{position:relative;display:inline-block;width:16px;height:21px;flex:0 0 auto;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 73%,0 100%);color:#7a2c3a}
+.boutique .bookmark-icon:after{content:"";position:absolute;inset:2px;background:#fbf7ef;clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
+.boutique .favorite .bookmark-icon{width:13px;height:18px}
+.boutique .favorite .bookmark-icon:after{background:#fff9f0}
+.boutique .favorite.active .bookmark-icon{color:#fff9f0}
+.boutique .favorite.active .bookmark-icon:after,.boutique .icon-action[aria-pressed=true] .bookmark-icon:after{display:none}
+.boutique .favorite.active{background:#64232f;color:#fff9f0}
+/* Real catalogue image, stable until reloading or the featured product becomes unavailable. */
+.boutique .campaign-photo{background:radial-gradient(ellipse at 82% 24%,#a24c53,#64232f 58%,#4f1c29)}
+.boutique .campaign-photo:after{background:none}
+.boutique .campaign:not(.has-product){min-height:clamp(385px,37vw,580px)}
+.boutique .campaign.has-product .campaign-photo{left:53%;z-index:0;background:#f0ded2;padding:15px}
+.boutique .campaign.has-product .campaign-photo img{position:relative;object-fit:contain;object-position:center;height:100%;width:100%;border-radius:3px;animation:campaign-photograph .5s both}
+.boutique .campaign.has-product .campaign-content{z-index:1}
+.boutique .campaign-product{position:absolute;bottom:23px;right:23px;z-index:2;border:0;border-radius:4px;display:flex;align-items:center;gap:24px;justify-content:space-between;padding:13px 17px;text-align:left;background:#fff9ed;color:#64232f;max-width:calc(47% - 46px);box-shadow:0 4px 18px #1c101827;font-weight:700;transition:background .2s,transform .2s}
+.boutique .campaign-product:hover{background:#f6dacf;transform:translateY(-2px)}
+.boutique .campaign-product small{display:block;font-size:10px;color:#80585a}
+.boutique .campaign-product strong{font:550 17px/1.2 var(--serif);overflow-wrap:anywhere}
+.boutique .campaign-product>span:last-child{font-size:20px;line-height:1}
+.boutique .campaign.has-product .campaign-scroll{display:none}
+/* Inline disclosure controls: no native mobile picker or external sheet. */
+.boutique .inline-choice{position:relative;min-width:0;width:100%;font-size:13px;font-weight:500;color:var(--ink)}
+.boutique .inline-choice summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;min-height:43px;border:1px solid #dfcbc2;border-radius:5px;background:#fffaf3;list-style:none;cursor:pointer;user-select:none}
+.boutique .inline-choice summary::-webkit-details-marker{display:none}
+.boutique .inline-choice summary:after{content:"";width:8px;height:8px;border-right:1.5px solid #64232f;border-bottom:1.5px solid #64232f;transform:rotate(45deg);margin:0 3px 4px 2px;flex:0 0 auto;transition:transform .2s}
+.boutique .inline-choice[open] summary{border-color:#a65d64}
+.boutique .inline-choice[open] summary:after{transform:rotate(225deg);margin-bottom:-3px}
+.boutique .choice-options{display:grid;gap:3px;padding:6px;margin-top:5px;border:1px solid #e2c7c3;border-radius:5px;background:#fffaf3;max-height:220px;overflow:auto;overscroll-behavior:contain}
+.boutique .choice-option{border:0;border-radius:4px;background:transparent;text-align:left;color:#432c30;padding:9px 10px;font-size:13px;font-weight:500;min-height:40px;width:100%;overflow-wrap:anywhere}
+.boutique .choice-option.selected{background:#64232f;color:#fff;font-weight:700}
+.boutique .choice-option:hover:not(:disabled):not(.selected){background:#ecdad4}
+.boutique .choice-disabled{opacity:.55;pointer-events:none}
+.boutique .order-field .inline-choice{width:155px}
+.boutique .order-field .inline-choice summary{min-height:35px;padding:6px 10px;font-size:12px}
+.boutique .order-field{align-items:start}
+.boutique .order-field>span{padding-top:9px}
+@media(max-width:800px){
+ .boutique .catalog-filters{align-items:start}
+ .boutique .search-shell{padding-top:18px;align-self:start}
+ .boutique .search-symbol{top:33px}
+ .boutique .campaign.has-product .campaign-photo{left:50%;padding:10px}
+ .boutique .campaign-product{right:13px;bottom:13px;max-width:calc(50% - 26px);gap:10px}
+ .boutique .campaign-product strong{font-size:15px}
+}
+@media(max-width:480px){
+ .boutique .campaign.has-product{display:flex;flex-direction:column;align-items:stretch;min-height:0;gap:0}
+ .boutique .campaign.has-product .campaign-photo{position:relative;inset:auto;width:100%;height:clamp(250px,81vw,380px);padding:12px;flex-shrink:0}
+ .boutique .campaign.has-product .campaign-product{position:relative;inset:auto;max-width:none;margin:0;background:#f6e3d6;border-radius:0;padding:12px 18px;box-shadow:none}
+ .boutique .campaign.has-product .campaign-content{padding:24px 23px 32px}
+ .boutique .campaign.has-product h1{font-size:clamp(56px,15vw,82px)}
+ .boutique .campaign:not(.has-product){min-height:370px;align-items:center}
+ .boutique .campaign:not(.has-product) .campaign-content{padding:30px 23px}
+ .boutique .campaign:not(.has-product) h1{font-size:clamp(61px,16vw,82px)}
+ .boutique .campaign-product strong{font-size:16px}
+ .boutique .inline-choice summary{min-height:43px}
+}
+@media(prefers-reduced-motion:reduce){.boutique .campaign-photo img,.boutique .campaign-product,.boutique .inline-choice summary:after{animation:none!important;transition:none!important}}
+
+@media(max-width:480px){.boutique .campaign.has-product .campaign-photo{order:0}.boutique .campaign.has-product .campaign-product{order:1}.boutique .campaign.has-product .campaign-content{order:2}}

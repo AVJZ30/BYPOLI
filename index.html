@@ -5,8 +5,8 @@
 <meta name="theme-color" content="#fbf7ef"><meta name="description" content="BY POLI · Moda con amor. Descubre la colección, elige tus favoritos y prepara tu pedido.">
 <title>BY POLI — Moda con amor</title>
 <link rel="icon" href="favicon/favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png?v=3"><link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png?v=3"><link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png?v=3"><link rel="manifest" href="favicon/site.webmanifest?v=3">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="boutique.css?v=2"><link rel="stylesheet" href="brand.css?v=3">
-<script type="module" src="shop.js?v=2"></script>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="boutique.css?v=2"><link rel="stylesheet" href="brand.css?v=4">
+<script type="module" src="shop.js?v=4"></script>
 </head>
 <body class="shop boutique">
 <a class="skip" href="#coleccion">Ir al catálogo</a>
@@ -14,20 +14,20 @@
   <nav class="store-links" aria-label="Navegación principal"><a href="#coleccion">Colección</a><a href="#vendidos">Agotados</a></nav>
   <a class="brand-lockup" href="./" aria-label="BY POLI, inicio"><img class="brand-image" src="favicon/android-chrome-192x192.png" width="192" height="192" alt="Logo original BY POLI" decoding="async"><span class="brand-text"><strong class="brand-title">BY POLI</strong><small class="brand-tagline">MODA CON AMOR</small></span></a>
   <div class="header-actions">
-    <button id="favoriteToggle" class="icon-action" type="button" aria-pressed="false" aria-label="Ver favoritos" title="Favoritos"><span class="heart-icon" aria-hidden="true">♡</span><span class="action-text">Favoritos</span></button>
+    <button id="favoriteToggle" class="icon-action" type="button" aria-pressed="false" aria-label="Ver favoritos" title="Favoritos"><span class="bookmark-icon" aria-hidden="true"></span><span class="action-text">Favoritos</span></button>
     <button id="cartOpen" class="icon-action bag-action" type="button" aria-label="Abrir mi bolsa"><span class="bag-icon" aria-hidden="true"></span><span class="action-text">Mi bolsa</span><b id="cartCount">0</b></button>
   </div>
 </header>
 <main>
   <section class="campaign" id="inicio" aria-label="Presentación BY POLI">
-    <div class="campaign-photo"><img id="heroImage" src="assets/campaign.webp" alt="Fotografía editorial de moda BY POLI en tonos cereza y crema" fetchpriority="high"></div>
+    <div class="campaign-photo"><img id="heroImage" alt="" hidden decoding="async" fetchpriority="high"></div>
     <div class="campaign-content">
-      <div class="campaign-kicker"><span class="tiny-heart" aria-hidden="true">♥</span> Una forma de vestir, una forma de sentir</div>
+      <div class="campaign-kicker">Una forma de vestir, una forma de sentir</div>
       <h1>Moda con<br><i>amor.</i></h1>
       <p>Para cada versión de ti.</p>
       <a class="campaign-link" href="#coleccion">Descubre la colección <span aria-hidden="true">↗</span></a>
     </div>
-    <a class="campaign-scroll" href="#coleccion" aria-label="Ir a la colección">↓</a>
+    <button type="button" id="featuredProduct" class="campaign-product" hidden><span><small>Prenda destacada</small><strong id="featuredName"></strong></span><span aria-hidden="true">↗</span></button><a class="campaign-scroll" href="#coleccion" aria-label="Ir a la colección">↓</a>
   </section>
 
   <section id="coleccion" class="collection">
@@ -37,11 +37,11 @@
       <aside class="catalog-filters" aria-label="Filtros de colección">
         <label class="field search-shell"><span class="sr-only">Buscar prendas</span><span class="search-symbol" aria-hidden="true"></span><input id="search" type="search" placeholder="Buscar prenda"></label>
         <div class="filter-block"><h3>Categorías</h3><div id="categoryFilters" class="chips" aria-label="Categorías"></div></div>
-        <label class="field filter-select">Talla<select id="sizeFilter"><option value="">Todas las tallas</option></select></label>
+        <div class="field filter-select"><span>Talla</span><select id="sizeFilter" hidden tabindex="-1" aria-hidden="true"><option value="">Todas las tallas</option></select><details class="inline-choice" id="sizeFilterMenu"><summary id="sizeFilterSummary">Todas las tallas</summary><div class="choice-options" id="sizeFilterOptions" aria-label="Todas las tallas"></div></details></div>
         <button class="reset-filters" id="clearFilters" type="button">Restablecer filtros <span>↻</span></button>
       </aside>
       <div class="catalog-main">
-        <div class="catalog-order"><label class="field order-field"><span>Ordenar:</span><select id="sort"><option value="recent">Novedades</option><option value="low">Precio menor</option><option value="high">Precio mayor</option></select></label></div>
+        <div class="catalog-order"><div class="field order-field"><span>Ordenar:</span><select id="sort" hidden tabindex="-1" aria-hidden="true"><option value="recent">Novedades</option><option value="low">Precio menor</option><option value="high">Precio mayor</option></select><details class="inline-choice" id="sortMenu"><summary id="sortSummary">Novedades</summary><div class="choice-options" id="sortOptions" aria-label="Novedades"></div></details></div></div>
         <div id="catalog" class="product-grid"></div><p id="emptyCatalog" class="empty" hidden>No encontramos prendas con esos filtros.</p>
         <p id="catalogError" role="alert" class="notice error" hidden></p>
       </div>
@@ -54,7 +54,7 @@
 </main>
 <footer class="store-footer">
   <div class="footer-inner"><div class="footer-brand"><a class="brand-lockup" href="#inicio" aria-label="BY POLI, inicio"><img class="brand-image" src="favicon/android-chrome-192x192.png" width="192" height="192" alt="Logo original BY POLI" decoding="async"><span class="brand-text"><strong class="brand-title">BY POLI</strong><small class="brand-tagline">MODA CON AMOR</small></span></a><p>Vístete de ti.</p></div><div class="footer-navigation"><a href="#coleccion">Colección</a><a href="#vendidos">Agotados</a><a href="terminos.html">Información de pedidos</a></div><a href="#inicio" class="back-top" aria-label="Volver arriba">↑</a></div>
-  <div class="footer-bottom"><small>© <span id="year"></span> BY POLI</small><span aria-hidden="true">♥</span></div>
+  <div class="footer-bottom"><small>© <span id="year"></span> BY POLI</small></div>
 </footer>
 <dialog id="productDialog" class="product-dialog"><button type="button" class="close dialog-close" data-close="productDialog" aria-label="Cerrar ficha">×</button><div id="productDetail"></div></dialog>
 <dialog id="imageDialog" class="image-dialog"><button class="close dialog-close" data-close="imageDialog" aria-label="Cerrar imagen">×</button><img id="zoomImage" alt="Imagen ampliada"></dialog>
