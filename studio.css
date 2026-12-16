@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,440;0,9..144,550;1,9..144,440&display=swap');
+/* Brand continuity, without changing the admin data model or its functionality. */
+.admin{--paper:#faf4ec;--white:#fffaf4;--ink:#372b2d;--olive:#87404e;--olive-dark:#64232f;--plum:#924257;--line:#e8d6cf;--muted:#7b6667;--serif:Fraunces,Georgia,serif;background:#faf4ec}
+.admin .admin-top{background:#fffaf4;border-bottom:1px solid #e5d1cc;padding:17px 24px}
+.admin .admin-top .wordmark{font-family:var(--serif);color:#64232f;font-weight:550;font-size:34px;letter-spacing:-.08em}
+.admin .admin-top .wordmark em{font-weight:440;color:#974358}
+.admin .admin-top .wordmark span{font-size:7px;letter-spacing:.15em}
+.admin .sidebar{background:#64232f;color:#fff5e8;border:0;padding:24px 15px}
+.admin .side-intro{padding:0 6px 16px;border-bottom:1px solid #ffffff35}
+.admin .side-monogram{background:#f4d6c9;color:#64232f;border-radius:50%;font-family:var(--serif)}
+.admin .side-intro small,.admin .side-foot{color:#efc7bc}
+.admin .admin-nav button{color:#f9e2d8;border-radius:24px;padding:11px 14px;transition:background .2s,transform .2s}
+.admin .admin-nav button:hover{background:#ffffff15;transform:translateX(2px)}
+.admin .admin-nav button[aria-current=page]{background:#fff1e7;color:#64232f}
+.admin .admin-heading h1{letter-spacing:-.06em;color:#64232f}
+.admin .overline{color:#93495a}
+.admin .button{border-radius:24px}
+.admin .dark{background:#64232f}
+.admin .dark:hover{background:#93495a}
+.admin .outline{border-color:#d4afab;color:#64232f}
+.admin .outline:hover{background:#f4e2d9}
+.admin .stat{background:#fffaf4;border-radius:16px;border-color:#e8d6cf;padding:21px 17px}
+.admin .stat:first-child{background:#64232f;color:#fff8e9;border-color:#64232f}
+.admin .stat:first-child small,.admin .stat:first-child .stat-caption{color:#f0c9c0}
+.admin .stat strong{letter-spacing:-.06em}
+.admin .panel{border-radius:13px;box-shadow:0 4px 16px #64232f08}
+.admin .panel h2{color:#64232f;letter-spacing:-.045em}
+.admin .field input,.admin .field select,.admin .field textarea{border-radius:7px;border-color:#e2d0ca;background:#fffcf6}
+.admin .variant,.admin .sale-preview,.admin .preview-image{background:#f5e6dd}
+.admin .toast{background:#64232f}
+@media(max-width:740px){.admin .admin-top{padding:13px 15px}.admin .admin-top .wordmark{font-size:27px}.admin .sidebar{padding:8px}.admin .side-intro{display:none}.admin .admin-nav button{padding:8px 11px}.admin .admin-nav button:hover{transform:none}.admin .stat{padding:15px 12px}.admin .admin-heading h1{font-size:43px}}
