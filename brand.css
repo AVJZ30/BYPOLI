@@ -1,0 +1,40 @@
+/* Original BY POLI identity: use the uploaded artwork without redrawing it. */
+.brand-lockup{display:inline-flex;align-items:center;gap:10px;width:max-content;max-width:100%;min-width:0;text-decoration:none;color:#64232f;line-height:1}
+.brand-image{width:80px;height:80px;object-fit:contain;flex:0 0 auto;display:block}
+.brand-text{display:grid;gap:6px;min-width:0;white-space:nowrap}
+.brand-title{font:550 29px/1 var(--serif,Georgia),Georgia,serif;letter-spacing:-.07em}
+.brand-tagline{font:700 8px/1.3 var(--sans,Arial),Arial,sans-serif;letter-spacing:.16em}
+.boutique .store-header{height:100px;padding-block:8px}
+.boutique .store-header .brand-lockup{justify-self:center}
+.boutique .footer-brand .brand-lockup{color:#fff6e7}
+.boutique .footer-brand .brand-image{width:106px;height:106px}
+.boutique .footer-brand .brand-title{font-size:39px}
+.boutique .footer-brand p{margin:12px 0 0}
+.admin .admin-top .brand-image{width:67px;height:67px}
+.admin .admin-top{padding-block:9px}
+.admin .side-monogram{overflow:hidden;background:transparent}
+.admin .side-monogram img{width:100%;height:100%;object-fit:contain}
+@media(max-width:800px){
+ .boutique .store-header{height:81px;padding-block:6px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+ .boutique .store-header .brand-image{width:60px;height:60px}
+ .boutique .store-header .brand-lockup{gap:4px}
+ .boutique .store-header .brand-title{font-size:19px}
+ .boutique .store-header .brand-tagline{font-size:6px;letter-spacing:.055em}
+ .boutique .store-header .header-actions{gap:6px}
+ .boutique .footer-brand .brand-image{width:84px;height:84px}
+ .boutique .footer-brand .brand-title{font-size:32px}
+ .admin .admin-top .brand-image{width:49px;height:49px}
+ .admin .admin-top .brand-lockup{gap:6px}
+ .admin .admin-top .brand-title{font-size:22px}
+ .admin .admin-top .brand-tagline{font-size:6px;letter-spacing:.06em}
+ .admin .sidebar{top:68px}
+ body:not(.shop):not(.admin) .brand-image{width:55px;height:55px}
+ body:not(.shop):not(.admin) .brand-title{font-size:20px}
+}
+@media(max-width:360px){
+ .boutique .store-header .brand-image{width:51px;height:51px}
+ .boutique .store-header .brand-title{font-size:17px}
+ .boutique .store-header .brand-tagline{font-size:5.5px;letter-spacing:0}
+ .boutique .store-header .bag-action{padding-left:6px}
+ .admin .admin-top .brand-text{display:none}
+}
