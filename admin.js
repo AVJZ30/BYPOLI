@@ -56,59 +56,57 @@ if(act==='delete-category'&&confirm('¿Eliminar la categoría? Debe estar vacía
 });
 
 // Prepare the photo before the actual share click, so the native share sheet has user activation.
-let shareProduct=null,shareFile=null,shareToken=0,shareObjectUrl='';
+let shareProduct=null,shareFile=null,shareToken=0,shareReady=false,shareSupported=false;
 function shareContent(p,color){
   const base=new URL('./',location.href);const productUrl=new URL(base);
   if(p.visible){productUrl.searchParams.set('product',p.id);if(color)productUrl.searchParams.set('color',color);}
   productUrl.hash='coleccion';
   const inquiry='Hola, ¿tienes disponible '+p.name+(color?' en color '+color:'')+'?';
   const contact=/^\d{8,15}$/.test(CONFIG.whatsappNumber)?'https://wa.me/'+CONFIG.whatsappNumber+'?text='+encodeURIComponent(inquiry):'';
-  const text='*BY POLI — Moda con amor*\n\n*'+p.name+'*\n'+(color?'Color: '+color+'\n':'')+'Precio: '+money(p.price)+'\n'+(stock(p)===0?'Consulta disponibilidad.\n':'')+'\nVer en la tienda: '+productUrl.href+(contact?'\n\nConsulta o pide esta prenda: '+contact:'');
+  const text='*BY POLI*\n\n*'+p.name+'*\n'+(color?'Color: '+color+'\n':'')+'Precio: *'+money(p.price)+'*\n'+(stock(p)===0?'Consulta disponibilidad.\n':'')+'\n*Ver en la tienda:* '+productUrl.href+(contact?'\n\n*Pedir prenda:* '+contact:'');
   return {text,productUrl:productUrl.href,contact};
 }
 function updateShare(){
   if(!shareProduct)return;
-  const content=shareContent(shareProduct,$('shareColor').value);
-  $('shareMessage').value=content.text;
-  const url=safeImage(shareProduct.image_url);
-  const extra=url&&!url.startsWith('data:')?'\n\nFoto: '+url:'';
-  $('shareWhatsApp').href='https://api.whatsapp.com/send?text='+encodeURIComponent(content.text+extra);
-  $('shareNative').disabled=!shareFile;
-  $('shareCopy').disabled=false;
+  $('shareMessage').value=shareContent(shareProduct,$('shareColor').value).text;
+  $('shareNative').disabled=!shareReady;
 }
-function releaseShareFile(){if(shareObjectUrl)URL.revokeObjectURL(shareObjectUrl);shareObjectUrl='';shareFile=null;}
+function releaseShareFile(){shareFile=null;shareReady=false;shareSupported=false;}
 async function openShare(id){
   const p=find(id);if(!p)return;const token=++shareToken;releaseShareFile();shareProduct=p;
   $('shareProductName').textContent=p.name;$('sharePreview').innerHTML=photo(p,'share-image');
   const colors=[...new Set(p.variants.map(v=>v.color).filter(Boolean))];
   $('shareColor').innerHTML=colors.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('')||'<option value="">Sin color</option>';
   const first=p.variants.find(v=>v.stock>0)?.color;if(first)$('shareColor').value=first;
-  $('shareNative').hidden=true;$('shareDownload').hidden=true;$('shareStatus').textContent='Preparando fotografía…';
+  $('shareStatus').textContent='Preparando fotografía…';
   updateShare();showDialog($('shareDialog'));
   const url=safeImage(p.image_url);
-  if(!url){$('shareStatus').textContent='Esta prenda no tiene fotografía. Puedes compartir el mensaje.';return;}
+  if(!url){shareReady=true;$('shareStatus').textContent='Esta prenda no tiene fotografía. Se compartirá el mensaje.';updateShare();return;}
   try{
     const response=await fetch(url,{credentials:'omit'});if(!response.ok)throw Error('imagen no disponible');
     const blob=await response.blob();if(!/^image\/(jpeg|png|webp)$/i.test(blob.type)||!blob.size)throw Error('formato no compatible');
     if(token!==shareToken)return;
     const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[blob.type.toLowerCase()];
     const filename=(p.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'prenda')+'.'+ext;
-    shareFile=new File([blob],filename,{type:blob.type});shareObjectUrl=URL.createObjectURL(shareFile);
-    $('shareDownload').href=shareObjectUrl;$('shareDownload').download=filename;$('shareDownload').hidden=false;
-    let supported=false;try{supported=!!(navigator.share&&navigator.canShare?.({files:[shareFile]}));}catch{}
-    $('shareNative').hidden=!supported;
-    $('shareStatus').textContent=supported?'Comparte la fotografía y el mensaje; selecciona WhatsApp.':'Este navegador no permite adjuntar fotos directamente. Descarga la foto y comparte el mensaje por WhatsApp.';
-    updateShare();
-  }catch(e){if(token!==shareToken)return;$('shareStatus').textContent='No fue posible adjuntar la fotografía. El mensaje incluye su enlace para compartirla.';}
+    shareFile=new File([blob],filename,{type:blob.type});
+    try{shareSupported=!!(navigator.share&&navigator.canShare?.({files:[shareFile]}));}catch{}
+    $('shareStatus').textContent=shareSupported?'Selecciona WhatsApp al compartir.':'Este navegador compartirá el mensaje con el enlace de la fotografía.';
+  }catch(e){if(token!==shareToken)return;$('shareStatus').textContent='No fue posible adjuntar la fotografía; se incluirá su enlace.';}
+  if(token===shareToken){shareReady=true;updateShare();}
 }
 $('shareColor').addEventListener('change',updateShare);
 $('shareNative').addEventListener('click',async()=>{
-  if(!shareFile||!shareProduct)return;
+  if(!shareReady||!shareProduct)return;
   const {text}=shareContent(shareProduct,$('shareColor').value);
-  try{await navigator.share({files:[shareFile],title:'BY POLI · '+shareProduct.name,text});}
-  catch(e){if(e.name!=='AbortError')$('shareStatus').textContent='No se pudo adjuntar la foto. Descárgala y usa Compartir mensaje por WhatsApp.';}
+  if(shareSupported&&shareFile){
+    try{await navigator.share({files:[shareFile],title:'BY POLI · '+shareProduct.name,text});}
+    catch(e){if(e.name!=='AbortError'){shareSupported=false;$('shareStatus').textContent='No se pudo adjuntar la foto. Vuelve a pulsar para compartir el mensaje con el enlace de la foto.';}}
+    return;
+  }
+  const url=safeImage(shareProduct.image_url);
+  const extra=url&&!url.startsWith('data:')?'\n\nFoto: '+url:'';
+  window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(text+extra),'_blank','noopener,noreferrer');
 });
-$('shareCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('shareMessage').value);$('shareStatus').textContent='Mensaje copiado.';}catch{$('shareMessage').focus();$('shareMessage').select();$('shareStatus').textContent='Selecciona y copia el mensaje.';}});
 $('shareDialog').addEventListener('close',()=>{shareToken++;releaseShareFile();shareProduct=null;});
 setupDialogs();
 
